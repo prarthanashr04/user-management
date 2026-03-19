@@ -1,0 +1,25 @@
+<h3>Add User</h3>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+    <input placeholder="Name" formControlName="name" />
+    <div class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+        Name required
+    </div>
+
+    <input placeholder="Email" formControlName="email" />
+    <div class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        Valid email required
+    </div>
+
+    <select formControlName="role">
+        <option value="">Select Role</option>
+        <option>Admin</option>
+        <option>Editor</option>
+        <option>Viewer</option>
+    </select>
+    <div class="error" *ngIf="form.controls.role.touched && form.controls.role.invalid">
+        Role is required
+    </div>
+    <button type="submit">Add</button>
+</form>
